@@ -9,7 +9,7 @@ app = FastAPI(
 @app.get("/")
 def home():
     return {
-        "message": "Welcome to Twiggy Genie!"
+        "message": "Welcome to Twiggy Genie! How can I help you today?"
     }
 
 @app.get("/health")
