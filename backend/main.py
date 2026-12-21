@@ -10,7 +10,8 @@ app = FastAPI(
 @app.get("/")
 def home():
     return {
-        "message": "Welcome to Twiggy Genie!"
+        "message": "Welcome to Twiggy Genie!",
+        "status": "running"
     }
 
 @app.get("/health")
@@ -26,4 +27,3 @@ def restaurants():
 @app.get("/search")
 def search(q: str):
     return search_restaurants(q)
-  
