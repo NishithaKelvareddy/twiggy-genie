@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from tools import get_restaurants, search_restaurants
 
 app = FastAPI(
     title="Twiggy Genie",
@@ -9,12 +10,20 @@ app = FastAPI(
 @app.get("/")
 def home():
     return {
-        "message": "Welcome to Twiggy Genie! How can I help you today?"
+        "message": "Welcome to Twiggy Genie!"
     }
 
 @app.get("/health")
 def health():
     return {
-        "status": "running"
+        "status": "healthy"
     }
+
+@app.get("/restaurants")
+def restaurants():
+    return get_restaurants()
+
+@app.get("/search")
+def search(q: str):
+    return search_restaurants(q)
   
